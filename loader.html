@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Loading...</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    function redirect() {
+      // Get QR data from URL
+      const params = new URLSearchParams(window.location.search);
+      const decodeText = params.get("data");
+
+      // Redirect to Apps Script
+        window.location.href = "https://script.google.com/macros/s/AKfycbwcCO-5aS3Z3PVBruKcPOsddZaDaDMoJfLM24xORZ2nsb-Es9-CsYpqV5CrBXM6oupG/exec?par1=" + decodeText;
+    }
+
+    window.onload = redirect;
+  </script>
+
+<div class="spinner"></div>
+<style>
+.spinner {
+  margin: auto;
+  border: 6px solid #f3f3f3;
+  border-top: 6px solid #333;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  animation: spin 1s linear infinite;
+}
+@keyframes spin {
+  100% { transform: rotate(360deg); }
+}
+</style>
+</head>
+<body>
+  <h2> Loading, please wait...</h2>
+</body>
+</html>
