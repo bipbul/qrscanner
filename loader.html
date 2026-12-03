@@ -3,36 +3,33 @@
 <head>
   <title>Loading...</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script>
-    function redirect() {
-      // Get QR data from URL
-      const params = new URLSearchParams(window.location.search);
-      const decodeText = params.get("data");
-
-      // Redirect to Apps Script
-        window.location.href = "https://script.google.com/macros/s/AKfycbwMxFd1Vdf95xXoCNXYhAKeUHvhdDju8wuZ1y_lpjZuXih495B3Hima7kC-e8zym-M/exec?par1=" + decodeText;
+  <style>
+    .spinner {
+      margin: 40px auto;
+      border: 6px solid #f3f3f3;
+      border-top: 6px solid #333;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      animation: spin 1s linear infinite;
     }
-
-    window.onload = redirect;
+    @keyframes spin { 100% { transform: rotate(360deg); } }
+    h2 { text-align: center; }
+  </style>
+  <script>
+    window.onload = function () {
+      const params = new URLSearchParams(window.location.search);
+      const decodeText = params.get("data") || "";
+      // replace() so the phone's Back button doesn't bounce back into the loader
+      window.location.replace(
+        "https://script.google.com/macros/s/AKfycbwMxFd1Vdf95xXoCNXYhAKeUHvhdDju8wuZ1y_lpjZuXih495B3Hima7kC-e8zym-M/exec?par1="
+        + encodeURIComponent(decodeText)
+      );
+    };
   </script>
-
-<div class="spinner"></div>
-<style>
-.spinner {
-  margin: auto;
-  border: 6px solid #f3f3f3;
-  border-top: 6px solid #333;
-  border-radius: 50%;
-  width: 40px;
-  height: 40px;
-  animation: spin 1s linear infinite;
-}
-@keyframes spin {
-  100% { transform: rotate(360deg); }
-}
-</style>
 </head>
 <body>
-  <h2> Loading, please wait...</h2>
+  <div class="spinner"></div>
+  <h2>Loading, please wait...</h2>
 </body>
 </html>
